@@ -58,7 +58,18 @@ let mbti = ''
     // 연속적으로 선택한 값을 이어붙여서 mbti결과 생성
     mbti = mbti + question.choices[choiceNumber].value
     console.log('mbti = ' + mbti)
+    // 마지막 질문이몀 결과페이지로 이동
+    if(currentNumber === questions.length - 1){
+        shiwResultPage
+
+    }
     currentNumber = currentNumber + 1
    
     renderQuestino()
+  }
+
+  // 결과 페이지로 이동하는 함수
+  function shiwResultPage(){
+    // ./results.html?mbti=isfj
+    location.href = './results.html?mbti=' + mbti
   }
